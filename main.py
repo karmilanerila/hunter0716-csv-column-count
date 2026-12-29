@@ -1,3 +1,11 @@
+"""CSV column count: one field count per input line.
+
+Quoted sections (with doubled quotes as escapes, or an unterminated
+quote running to end of line) are stripped first, so commas inside
+quotes never count; the field count is then commas + 1, which also
+gives an empty line its single empty field.
+"""
+
 import os
 import re
 
@@ -16,8 +24,8 @@ def solve(data):
     for line in lines:
         if b'"' in line:
             line = sub(b"", line)
-        append(str(line.count(b",") + 1))
-    return ("\n".join(out) + "\n").encode()
+        append(str(line.count(b",") + 1).encode())
+    return b"\n".join(out) + b"\n"
 
 
 def main():
